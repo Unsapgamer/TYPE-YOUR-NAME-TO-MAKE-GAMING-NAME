@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🔥 Gamer Name Generator</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  color: white;
+  text-align: center;
+
+  /* 🔥 GAMING BACKGROUND (Gun Style) */
+  background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e') no-repeat center center/cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.7);
+  min-height: 100vh;
+  padding: 50px;
+}
+
+.container {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+h1 {
+  color: #22c55e;
+}
+
+input {
+  padding: 12px;
+  width: 250px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  background: #22c55e;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #16a34a;
+}
+
+#result {
+  margin-top: 30px;
+  font-size: 24px;
+  color: #facc15;
+}
+
+.side-img {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 120px;
+}
+
+.left { left: 10px; }
+.right { right: 10px; }
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<img src="https://cdn-icons-png.flaticon.com/512/686/686589.png" class="side-img left">
+<img src="https://cdn-icons-png.flaticon.com/512/686/686589.png" class="side-img right">
+
+<div class="container">
+
+<h1><i class="fa-solid fa-gamepad"></i> Gamer Name Generator 🔥</h1>
+<p><i class="fa-solid fa-user"></i> Enter your name and get a cool gaming username!</p>
+
+<input type="text" id="name" placeholder="Enter your name"><br>
+
+<button onclick="generateName()">
+<i class="fa-solid fa-bolt"></i> Generate
+</button>
+
+<button onclick="copyName()">
+<i class="fa-solid fa-copy"></i> Copy
+</button>
+
+<button onclick="shareWhatsApp()">
+<i class="fa-brands fa-whatsapp"></i> Share
+</button>
+
+<div id="result"></div>
+
+</div>
+</div>
+
+<script>
+
+function generateName() {
+  let name = document.getElementById("name").value;
+
+  let prefix = [
+  "Shadow","Dark","Pro","Legend","Silent","Toxic","Ghost","Alpha","Omega","Venom",
+  "Blaze","Fury","Storm","Sniper","Hunter","Rogue","Viper","Dragon","Phantom","Reaper",
+  "Nova","Inferno","Knight","Beast","Titan","Chaos","Thunder","Wolf","Hawk","Demon",
+  "Skull","Raptor","Ninja","Samurai","Cyber","Pixel","Glitch","Zero","Ice","Fire",
+  "Deadly","Savage","Elite","Rapid","Turbo","Hyper","Ultra","Prime","Xtreme","Venomous"
+  ];
+
+  let suffix = [
+  "Killer","Sniper","Hunter","Gamer","Warrior","Beast","X","YT","OP","Pro",
+  "Gaming","Live","Plays","Boss","King","God","Legend","Master","Hero","Noob",
+  "Destroyer","Slayer","Striker","Crusher","Blaster","Shooter","Runner","Clasher","Fighter","Raider",
+  "Z","999","777","007","420","360","HD","FF","Xtreme","Zone",
+  "Squad","Crew","Army","Clan","Nation","Empire","Force","Team","Unit","Guild"
+  ];
+
+  let symbols = ["", "_", ".", "x", "X", "-", "__"];
+
+  let random1 = prefix[Math.floor(Math.random() * prefix.length)];
+  let random2 = suffix[Math.floor(Math.random() * suffix.length)];
+  let sym = symbols[Math.floor(Math.random() * symbols.length)];
+  let number = Math.floor(Math.random() * 999);
+
+  let styles = [
+    random1 + name + random2,
+    random1 + sym + name + sym + random2,
+    name + random1 + number,
+    random1 + number + random2,
+    random1 + name + number + random2
+  ];
+
+  let finalName = styles[Math.floor(Math.random() * styles.length)];
+
+  document.getElementById("result").innerText = finalName;
+}
+
+function copyName() {
+  let text = document.getElementById("result").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Copied: " + text);
+}
+
+function shareWhatsApp() {
+  let text = document.getElementById("result").innerText;
+  let url = "https://wa.me/?text=" + encodeURIComponent("🔥 My Gamer Name: " + text);
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
